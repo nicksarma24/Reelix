@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Reelix</title>
+    <script>
+      // Route API calls through the Vite/preview proxy (same-origin, no CORS).
+      window.__REELIX_API_BASE = "/imdb";
+      // Self-heal: in dev (port 5173) kill any leftover service worker + caches
+      // from a previous project so they can't poison fetches.
+      if (location.port === "5173" && "serviceWorker" in navigator) {
+        navigator.serviceWorker.getRegistrations().then((rs) => rs.forEach((r) => r.unregister()));
+        if (window.caches) caches.keys().then((ks) => ks.forEach((k) => caches.delete(k)));
+      }
+    </script>
+  </head>
+  <body style="margin:0;background:#0A0B10">
+    <div id="root"></div>
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
+</html>
